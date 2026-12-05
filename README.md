@@ -1,4 +1,4 @@
-# 墨围 / Ink Siege
+# 墨围 / Ink Enclave
 
 Open `index.html` in a browser to play.
 

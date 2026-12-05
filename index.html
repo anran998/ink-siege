@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ink Siege</title>
+<title>Ink Enclave</title>
 <style>
 html,body{margin:0;height:100%;background:#e6dcc2;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center}
@@ -257,13 +257,13 @@ function loadLang() {
     if (saved === 'en' || saved === 'zh') lang = saved;
   } catch (err) { /* keep zh */ }
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-  document.title = lang === 'zh' ? '\u58a8\u56f4' : 'Ink Siege';
+  document.title = lang === 'zh' ? '\u58a8\u56f4' : 'Ink Enclave';
 }
 function setLang(next) {
   lang = next === 'en' ? 'en' : 'zh';
   try { localStorage.setItem(LS_LANG, lang); } catch (err) { /* ignore */ }
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
-  document.title = lang === 'zh' ? '\u58a8\u56f4' : 'Ink Siege';
+  document.title = lang === 'zh' ? '\u58a8\u56f4' : 'Ink Enclave';
 }
 function t(key) {
   const pack = STR[lang] || STR.zh;
@@ -2243,16 +2243,25 @@ function drawInkButton(b, i, opts) {
   ctx.restore();
 }
 function drawWordTitle(y, size) {
-  const title = lang === 'zh' ? '\u58a8\u56f4' : 'INK SIEGE';
-  const sz = size || 104;
+  const title = lang === 'zh' ? '\u58a8\u56f4' : 'INK ENCLAVE';
+  let sz = size || 104;
   ctx.font = font(sz); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  if (lang === 'en') {
+    const maxW = W - 160;
+    const tw = ctx.measureText(title).width;
+    if (tw > maxW) {
+      sz = Math.max(12, Math.floor(sz * maxW / tw));
+      ctx.font = font(sz);
+    }
+  }
   let x = W / 2 - ctx.measureText(title).width / 2;
+  const redAt = title.indexOf(' ') + 1;
   for (let i = 0; i < title.length; i++) {
     const ch = title[i], w = ctx.measureText(ch).width;
     ctx.save();
     ctx.translate(x + w / 2, y + (rnd(i + boil * 3) - 0.5) * 6);
     ctx.rotate((rnd(i * 7 + boil) - 0.5) * 0.12);
-    text(ch, 0, 0, sz, lang === 'en' && i === 4 ? RED : INK);
+    text(ch, 0, 0, sz, lang === 'en' && i === redAt ? RED : INK);
     ctx.restore();
     x += w;
   }
